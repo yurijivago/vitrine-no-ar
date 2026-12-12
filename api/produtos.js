@@ -45,6 +45,7 @@ export function GET(request) {
   }
 
   const produto = produtos.find(function (p) {
+    console.log(p.id);
     return p.id === Number(id);
   });
 
