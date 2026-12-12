@@ -2,12 +2,21 @@ const lista = document.querySelector('#lista');
 const aviso = document.querySelector('#aviso');
 const categorias = document.querySelector('#categorias');
 
+const creditos = {
+  '/imgs/teclado.jpg': 'Foto: Jonathan Cutrer, CC BY 2.0, via Wikimedia Commons',
+  '/imgs/mouse.jpg': 'Foto: TaurusEmerald, CC BY-SA 4.0, via Wikimedia Commons',
+  '/imgs/monitor.jpg': 'Foto: Lipsbaterando, CC BY-SA 4.0, via Wikimedia Commons',
+  '/imgs/suporte.jpg': 'Foto: Ben Scholzen, CC BY 2.0, via Wikimedia Commons',
+  '/imgs/docking.jpg': 'Foto: Basfluax, CC BY-SA 4.0, via Wikimedia Commons',
+  '/imgs/headset.jpg': 'Foto: Zephyris, CC BY-SA 3.0, via Wikimedia Commons'
+};
+
 function mostrarProdutos(produtos) {
   aviso.textContent = '';
   lista.innerHTML = '';
   produtos.forEach(function (produto) {
     lista.innerHTML += '<div class="cartao">' +
-      '<img src="' + produto.image + '" alt="">' +
+      '<img src="' + produto.image + '" alt="' + produto.title.replace(/"/g, '&quot;') + ' - ' + (creditos[produto.image] || '') + '">' +
       '<h3>' + produto.title + '</h3>' +
       '<p>R$ ' + produto.price + '</p>' +
       '</div>';
