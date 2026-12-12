@@ -14,6 +14,7 @@ const creditos = {
 function mostrarProdutos(produtos) {
   aviso.textContent = '';
   lista.innerHTML = '';
+  lista.classList.remove('com-destaque');
   produtos.forEach(function (produto) {
     lista.innerHTML += '<div class="cartao">' +
       '<img src="' + produto.image + '" alt="' + produto.title.replace(/"/g, '&quot;') + ' - ' + (creditos[produto.image] || '') + '">' +
@@ -73,6 +74,27 @@ categorias.addEventListener('click', function (evento) {
   }
   marcarBotaoAtivo(botao);
   buscarProdutos(botao.dataset.categoria);
+});
+
+lista.addEventListener('click', function (evento) {
+  const cartao = evento.target.closest('.cartao');
+  if (!cartao) {
+    return;
+  }
+
+  const jaEstavaEmDestaque = cartao.classList.contains('destaque');
+  lista.querySelectorAll('.cartao').forEach(function (item) {
+    item.classList.remove('destaque');
+  });
+
+  if (jaEstavaEmDestaque) {
+    lista.classList.remove('com-destaque');
+    return;
+  }
+
+  cartao.classList.add('destaque');
+  lista.classList.add('com-destaque');
+  cartao.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 });
 
 buscarProdutos();
