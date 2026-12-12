@@ -10,6 +10,12 @@ const produtos = [
     title: 'Camiseta Olá, mundo',
     price: 59.9,
     image: 'https://placehold.co/300x300?text=Camiseta'
+  },
+  {
+    id: 3,
+    title: 'Cuscuzeira',
+    price: 20,
+    image: 'https://placehold.co/300x300?text=Camiseta'
   }
 ];
 
