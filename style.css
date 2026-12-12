@@ -1,6 +1,6 @@
 body {
   font-family: Arial, sans-serif;
-  background: #4066fe;
+  background: linear-gradient(135deg, #8fb3ff 0%, #a9b8d6 50%, #b8c2d0 100%) fixed;
   color: #1c2233;
   max-width: 960px;
   margin: 0 auto;
